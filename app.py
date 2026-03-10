@@ -12,7 +12,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# ==================== LANGUAGE PACK (same as you pasted) ====================
+# ==================== LANGUAGE PACK ====================
 LANG_PACK = {
     "en": {
         "app_title": "Smart Borewell Rig Monitoring System",
@@ -76,11 +76,88 @@ LANG_PACK = {
         "alert_fuel_low_details": "Fuel is low. If ignored, engine may stop during drilling. Plan refuelling.",
         "alert_depth_slow": "DRILLING EFFICIENCY LOW – Bit Blunt / Formation Hard",
         "alert_depth_slow_details": "High energy with low depth gain. Possible blunt drill bit or very hard formation. Evaluate bit condition and weight-on-bit.",
+        "alert_vib_gearbox_root": [
+            "Excessive wear / pitting on gearbox bearings",
+            "Bent drill rod causing imbalance",
+            "Misalignment between engine, gearbox and pump",
+        ],
+        "alert_vib_gearbox_actions": [
+            "Immediately reduce RPM and stop drilling operation",
+            "Touch-check gearbox housing for abnormal temperature & vibration",
+            "Inspect gearbox oil level and contamination, top-up/replace if needed",
+            "Check drill rod straightness and coupling tightness",
+        ],
+        "alert_vib_bit_root": [
+            "Drill bit cutting edges are worn or chipped",
+            "Loose drill rod joints or couplings",
+            "Incorrect weight on bit or feed rate",
+        ],
+        "alert_vib_bit_actions": [
+            "Inspect drill bit for wear and replace if required",
+            "Tighten all drill rod joints and couplings",
+            "Optimize feed rate and weight on bit based on formation",
+        ],
+        "alert_pressure_pump_root": [
+            "Relief valve stuck or not opening at set pressure",
+            "Return line blockage or clogged filter",
+            "Pump overloaded due to jammed actuators or valves",
+        ],
+        "alert_pressure_pump_actions": [
+            "Reduce hydraulic load and put system in neutral",
+            "Inspect and clean return line filters and strainers",
+            "Test relief valve operation and reset if needed",
+            "Check for any seized cylinders or valves in hydraulic circuit",
+        ],
+        "alert_pressure_instability_root": [
+            "Hose bulging or partial internal blockage",
+            "Control valve hunting or rapidly changing positions",
+            "Air trapped in hydraulic circuit",
+        ],
+        "alert_pressure_instability_actions": [
+            "Visually inspect hoses for bulges, leaks or cracks",
+            "Slowly operate control levers and observe pressure response",
+            "Bleed trapped air from high points of the hydraulic circuit",
+        ],
+        "alert_fuel_leak_root": [
+            "Visible fuel leakage from tank or hose",
+            "Unauthorised fuel withdrawal / theft at site",
+            "Return line or injector leak back to tank",
+        ],
+        "alert_fuel_leak_actions": [
+            "Stop engine, check for visible wet spots under rig",
+            "Lock fuel cap and verify tank level manually",
+            "Inspect fuel hoses, clamps and filter bowl for leaks",
+        ],
+        "alert_fuel_low_root": [
+            "Tank nearing empty during continuous drilling",
+            "Improper fuel planning for shift duration",
+        ],
+        "alert_fuel_low_actions": [
+            "Plan immediate refuelling before next drilling cycle",
+            "Avoid operating at full load with very low fuel level",
+        ],
+        "alert_depth_slow_root": [
+            "Bit is blunt and not cutting efficiently",
+            "Formation is extremely hard or abrasive",
+            "Insufficient weight on bit or wrong RPM",
+        ],
+        "alert_depth_slow_actions": [
+            "Inspect bit condition and replace if cutting structure is dull",
+            "Adjust weight on bit and RPM based on lithology",
+            "Consider using different bit type suitable for hard formation",
+        ],
         "table_ts": "Timestamp",
         "table_vib": "Vibration (%)",
         "table_press": "Pressure (bar)",
         "table_fuel": "Fuel Level (%)",
         "table_depth": "Depth (m)",
+        "expander_title": "See full diagnosis & actions",
+        "expander_causes": "Possible Root Causes",
+        "expander_actions": "Recommended Actions",
+        "nav_overview": "Overview",
+        "nav_sensors": "Sensors",
+        "nav_trends": "Trends",
+        "nav_history": "History",
     },
     "ta": {
         "app_title": "ஸ்மார்ட் போர்வெல் ரிக் கண்காணிப்பு அமைப்பு",
@@ -133,22 +210,99 @@ LANG_PACK = {
         "alert_vib_gearbox_critical": "அதிக அதிர்வு – கியர்பாக்ஸ் பேரிங் சேதம் வாய்ப்பு",
         "alert_vib_gearbox_details": "அதிர்வு அதிகம். காரணம்: கியர்பாக்ஸ் பேரிங் kulai / drill bit imbalance. RPM குறைத்து drive train சோதிக்கவும்.",
         "alert_vib_bit_warning": "அதிர்வு உயர்ந்துள்ளது – ட்ரில் பிட் kulai / ஜாயிண்ட் தளர்வு",
-        "alert_vib_bit_details": "சாதாரணத்தைக் காட்டிலும் அதிர்வு அதிகம். ட்ரில் பிட் kulai அல்லது drill rod joint தளர்ந்திருக்கும். Joints tight பண்ணி bit inspect பண்ணவும்.",
+        "alert_vib_bit_details": "சாதாரணத்தை விட அதிர்வு உயர்ந்துள்ளது. ட்ரில் பிட் kulai அல்லது drill rod joint தளர்வு இருக்கலாம்.",
         "alert_pressure_pump_critical": "அதிக ஹைட்ராலிக் அழுத்தம் – பம்ப் ஒவர்லோடு / வால்வு அடைப்பு",
-        "alert_pressure_pump_details": "அழுத்தம் ஆபத்தான அளவுக்கு உள்ளது. காரணம்: return line clog, relief valve block, pump overload. லைனும் filter-மும் சோதிக்கவும்.",
+        "alert_pressure_pump_details": "அழுத்தம் ஆபத்தான அளவுக்கு உள்ளது. return line clog / relief valve jam / pump overload இருக்கலாம்.",
         "alert_pressure_instability": "ஹைட்ராலிக் அழுத்தம் மாறுபாடு – ஹோஸ் சேதம் வாய்ப்பு",
-        "alert_pressure_instability_details": "அழுத்தம் அதிகம் up-down ஆகிறது. ஹோஸ் bulging / valve hunting இருக்கலாம். Hose, control valve block பார்க்கவும்.",
+        "alert_pressure_instability_details": "அழுத்தம் அதிகம் up-down ஆகிறது. ஹோஸ் bulging அல்லது valve hunting இருக்கலாம்.",
         "alert_fuel_leak": "விரைவான எரிபொருள் குறைவு – கசிவு / திருட்டு",
-        "alert_fuel_leak_details": "எரிபொருள் சீக்கிரம் குறைகிறது. டேங்க், பைப், பாதுகாப்பு அனைத்தும் சோதிக்கவும்.",
+        "alert_fuel_leak_details": "எரிபொருள் சீக்கிரம் குறைகிறது. டேங்க், பைப் மற்றும் பாதுகாப்பு அனைத்தும் சோதிக்கவும்.",
         "alert_fuel_low": "எரிபொருள் குறைவு – எஞ்சின் நிற்கும் அபாயம்",
-        "alert_fuel_low_details": "எரிபொருள் குறைவு. Ignor பன்னா எஞ்சின் துளைக்கும் நேரத்தில் நின்று போகும் வாய்ப்பு. Re-fuel திட்டமிடவும்.",
+        "alert_fuel_low_details": "எரிபொருள் குறைவு. நேரம் காத்து விடாமல் refuel செய்யவும்.",
         "alert_depth_slow": "துளை துரிதம் குறைவு – பிட் kulai / கல் மிகவும் கடினம்",
-        "alert_depth_slow_details": "Energy அதிகம் ஆனால் depth increment குறைவு. Drill bit blunt அல்லது formation மிகக் கடினம். Bit நிலை மற்றும் weight-on-bit check செய்யவும்.",
+        "alert_depth_slow_details": "Energy அதிகம் ஆனால் ஆழம் progress குறைவு. Drill bit blunt அல்லது formation மிகவும் கடினம்.",
+        "alert_vib_gearbox_root": [
+            "கியர்பாக்ஸ் பேரிங் அதிக kulai / pitting",
+            "வளைந்த drill rod imbalance உருவாக்குகிறது",
+            "என்ஜின் – கியர்பாக்ஸ் – பம்ப் alignment பிழை",
+        ],
+        "alert_vib_gearbox_actions": [
+            "உடனே RPM குறைத்து drilling நிறுத்தவும்",
+            "கியர்பாக்ஸ் housing ஐ கை வைத்து வெப்பம் / அதிர்வு check செய்யவும்",
+            "கியர்பாக்ஸ் எண்ணெய் அளவு மற்றும் colour பார்த்து தேவையானால் மாற்றவும்",
+            "drill rod நேராக இருக்கிறதா, coupling நன்றாக tight உள்ளதா பார்க்கவும்",
+        ],
+        "alert_vib_bit_root": [
+            "ட்ரில் பிட் cutting edge அதிக kulai",
+            "drill rod joints / coupling தளர்வு",
+            "சரியான weight-on-bit / feed rate இல்லாமை",
+        ],
+        "alert_vib_bit_actions": [
+            "ட்ரில் பிட் எடுத்துப் பார்த்து kulai இருந்தால் மாற்றவும்",
+            "அனைத்து joints மற்றும் coupling‑ஐ நன்றாக இறுக்கவும்",
+            "formation பார்க்கும் போது weight-on-bit மற்றும் feed‑ஐ adjust செய்யவும்",
+        ],
+        "alert_pressure_pump_root": [
+            "Relief valve jam ஆகி open ஆகவில்லை",
+            "Return line அல்லது filter அடைப்பு",
+            "ஜாம் ஆன actuators / valves காரணமாக pump overload",
+        ],
+        "alert_pressure_pump_actions": [
+            "Hydraulic load குறைத்து system neutral‑க்கு மாற்றவும்",
+            "Return line filter / strainer சுத்தம் செய்யவும்",
+            "Relief valve operation check செய்து தேவையானால் reset செய்யவும்",
+            "Circuit‑ல jam ஆன cylinders / valves இருக்கா check செய்யவும்",
+        ],
+        "alert_pressure_instability_root": [
+            "ஹோஸ் bulging / உள்ளே partial blockage",
+            "Control valve hunting / வேகமாக position change",
+            "Hydraulic circuit‑ல் காற்று இருப்பது",
+        ],
+        "alert_pressure_instability_actions": [
+            "ஹோஸ் முழுவதும் bulge, leak, crack இருகிறதா visually inspect செய்யவும்",
+            "Control levers slow‑ஆ ஒத்தி pressure response observe செய்யவும்",
+            "High point‑ல bleed screw மூலம் air வெளியே விடவும்",
+        ],
+        "alert_fuel_leak_root": [
+            "டேங்க் அல்லது hose‑ல தெளிவான fuel leak",
+            "சைட்டில் unauthorized fuel theft",
+            "Return line / injector leak back to tank",
+        ],
+        "alert_fuel_leak_actions": [
+            "என்ஜின் நிறுத்தி rig கீழே wet spot இருக்கா பார்க்கவும்",
+            "Fuel cap lock பண்ணி manual level check செய்யவும்",
+            "Fuel hose, clamp, filter bowl leak காக inspect செய்யவும்",
+        ],
+        "alert_fuel_low_root": [
+            "தொடர்ந்த drilling‑ல் டேங்க் empty ஆகப் போகிறது",
+            "Shift duration‑க்கு சரியான fuel planning இல்லாமை",
+        ],
+        "alert_fuel_low_actions": [
+            "அடுத்த drilling cycle க்கு முன்னாடி refuel திட்டமிடவும்",
+            "Fuel மிகவும் குறைவு இருக்கும் போது full load avoid செய்யவும்",
+        ],
+        "alert_depth_slow_root": [
+            "Drill bit blunt ஆகி cut செய்ய மாட்டது",
+            "Formation மிகவும் கடினம் / abrasive",
+            "Weight-on-bit குறைவு அல்லது தவறான RPM",
+        ],
+        "alert_depth_slow_actions": [
+            "Bit எடுத்துப் பார்த்து cutting structure dull இருந்தால் மாற்றவும்",
+            "Lithology பார்த்து weight-on-bit, RPM adjust பண்ணவும்",
+            "Hard formation க்கு ஏற்ற வேறு bit type consider செய்யவும்",
+        ],
         "table_ts": "நேரம்",
         "table_vib": "அதிர்வு (%)",
         "table_press": "அழுத்தம் (பார்)",
         "table_fuel": "எரிபொருள் (%)",
         "table_depth": "ஆழம் (மீ)",
+        "expander_title": "முழு டயக்னோசிஸ் & நடவடிக்கைகள்",
+        "expander_causes": "சாத்தியமான காரணங்கள்",
+        "expander_actions": "பரிந்துரைக்கப்பட்ட நடவடிக்கைகள்",
+        "nav_overview": "Overview",
+        "nav_sensors": "Sensors",
+        "nav_trends": "Trends",
+        "nav_history": "History",
     },
     "hi": {
         "app_title": "स्मार्ट बोरवेल रिग मॉनिटरिंग सिस्टम",
@@ -212,12 +366,89 @@ LANG_PACK = {
         "alert_fuel_low_details": "ईंधन कम है। अगर अनदेखा किया तो ड्रिलिंग के समय इंजन बंद हो सकता है। रिफ्यूल की योजना बनाएं।",
         "alert_depth_slow": "ड्रिलिंग दक्षता कम – बिट blunt / बहुत कठोर संरचना",
         "alert_depth_slow_details": "ऊर्जा अधिक है लेकिन depth gain कम है। ड्रिल बिट blunt या फॉर्मेशन बहुत कठोर। Bit condition और weight-on-bit जाँचें।",
+        "alert_vib_gearbox_root": [
+            "गियरबॉक्स बेयरिंग में अधिक घिसाव / पिटिंग",
+            "मुड़ा हुआ ड्रिल रॉड जिससे imbalance",
+            "इंजन, गियरबॉक्स और पंप में misalignment",
+        ],
+        "alert_vib_gearbox_actions": [
+            "तुरंत RPM कम करके ड्रिलिंग रोकें",
+            "गियरबॉक्स हाउसिंग को हाथ से छूकर तापमान और कम्पन जाँचें",
+            "गियरबॉक्स ऑयल लेवल और contamination जाँचकर जरूरत हो तो बदलें",
+            "ड्रिल रॉड सीधी है और कपलिंग टाइट है या नहीं, जाँचें",
+        ],
+        "alert_vib_bit_root": [
+            "ड्रिल बिट के cutting edges घिसे या chipped हैं",
+            "ड्रिल रॉड जॉइंट / कपलिंग ढीले हैं",
+            "गलत weight-on-bit या feed rate",
+        ],
+        "alert_vib_bit_actions": [
+            "ड्रिल बिट का निरीक्षण करें और ज़रूरत हो तो बदलें",
+            "सभी जॉइंट और कपलिंग को कसें",
+            "फॉर्मेशन के अनुसार feed rate और weight-on-bit सेट करें",
+        ],
+        "alert_pressure_pump_root": [
+            "रिलीफ वाल्व जाम है या सही pressure पर नहीं खुल रहा",
+            "रिटर्न लाइन या फिल्टर में blockage",
+            "जाम actuators / valves की वजह से पंप overload",
+        ],
+        "alert_pressure_pump_actions": [
+            "हाइड्रोलिक load कम कर system को neutral में रखें",
+            "रिटर्न लाइन फिल्टर व स्ट्रेनर साफ करें",
+            "रिलीफ वाल्व की working जाँचें और जरूरत हो तो reset करें",
+            "सर्किट में फंसे सिलिंडर या वाल्व देखें",
+        ],
+        "alert_pressure_instability_root": [
+            "होज bulging या अंदर partial blockage",
+            "कंट्रोल वाल्व hunting / तेजी से position change",
+            "सर्किट में फंसी हुई हवा",
+        ],
+        "alert_pressure_instability_actions": [
+            "होज में bulge, leak या crack है क्या, विजुअली देखें",
+            "कंट्रोल लीवर धीरे‑धीरे चलाकर pressure response देखें",
+            "ऊपरी पॉइंट से एयर bleed करें",
+        ],
+        "alert_fuel_leak_root": [
+            "टैंक या होज से दिखने वाला ईंधन रिसाव",
+            "साइट पर fuel theft",
+            "रिटर्न लाइन / injector से टैंक में leak back",
+        ],
+        "alert_fuel_leak_actions": [
+            "इंजन बंद करें और रिग के नीचे गीली जगह देखें",
+            "फ्यूल कैप लॉक करके मैन्युअली लेवल जाँचें",
+            "फ्यूल होज, क्लैंप और फिल्टर बाउल में लीकेज देखें",
+        ],
+        "alert_fuel_low_root": [
+            "लगातार ड्रिलिंग में टैंक लगभग खाली",
+            "शिफ्ट के लिए fuel planning ठीक नहीं",
+        ],
+        "alert_fuel_low_actions": [
+            "अगले ड्रिलिंग cycle से पहले refuel की योजना बनाएं",
+            "बहुत कम fuel पर full load से बचें",
+        ],
+        "alert_depth_slow_root": [
+            "ड्रिल बिट blunt है",
+            "formation बहुत कठोर / abrasive है",
+            "weight-on-bit कम या RPM गलत है",
+        ],
+        "alert_depth_slow_actions": [
+            "बिट की cutting structure जाँचकर जरूरत हो तो बदलें",
+            "लिथोलॉजी के अनुसार weight-on-bit और RPM adjust करें",
+            "कठोर formation के लिए उपयुक्त बिट टाइप use करें",
+        ],
         "table_ts": "समय",
         "table_vib": "कम्पन (%)",
         "table_press": "प्रेशर (बार)",
         "table_fuel": "ईंधन (%)",
         "table_depth": "गहराई (मी)",
-    }
+        "expander_title": "पूरा निदान व कार्रवाइयाँ देखें",
+        "expander_causes": "संभावित कारण",
+        "expander_actions": "अनुशंसित कार्रवाइयाँ",
+        "nav_overview": "Overview",
+        "nav_sensors": "Sensors",
+        "nav_trends": "Trends",
+        "nav_history": "History",
+    },
 }
 
 # ==================== MOBILE STYLE THEME ====================
@@ -378,6 +609,9 @@ if "current_sensors" not in st.session_state:
 if "lang" not in st.session_state:
     st.session_state.lang = "en"
 
+if "cat" not in st.session_state:
+    st.session_state.cat = "Overview"
+
 # ==================== LANGUAGE SELECTOR (TOP) ====================
 top_col1, top_col2 = st.columns([3, 2])
 with top_col2:
@@ -402,6 +636,25 @@ with top_col1:
         """,
         unsafe_allow_html=True,
     )
+
+st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
+
+# ==================== CATEGORY NAVIGATION (SLIDE FEEL) ====================
+nav_c1, nav_c2, nav_c3, nav_c4 = st.columns(4)
+with nav_c1:
+    if st.button(T["nav_overview"]):
+        st.session_state.cat = "Overview"
+with nav_c2:
+    if st.button(T["nav_sensors"]):
+        st.session_state.cat = "Sensors"
+with nav_c3:
+    if st.button(T["nav_trends"]):
+        st.session_state.cat = "Trends"
+with nav_c4:
+    if st.button(T["nav_history"]):
+        st.session_state.cat = "History"
+
+current_cat = st.session_state.cat
 
 st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
 
@@ -432,23 +685,37 @@ def generate_sensor_data():
     if len(st.session_state.sensor_history) > 80:
         st.session_state.sensor_history = st.session_state.sensor_history[-80:]
 
-# ==================== ALERTS & HEALTH ====================
+# ==================== ALERTS & HEALTH (detailed structure) ====================
 def analyze_sensors_and_generate_alerts():
     s = st.session_state.current_sensors
     history = st.session_state.sensor_history
     alerts = []
 
+    # Vibration – Gearbox / drill string
     if s["vibration"] >= 70:
         alerts.append(
-            {"severity": "critical", "message": T["alert_vib_gearbox_critical"],
-             "details": T["alert_vib_gearbox_details"], "code": "VIB_GEARBOX"}
+            {
+                "severity": "critical",
+                "component": "Gearbox & Drill String",
+                "message": T["alert_vib_gearbox_critical"],
+                "root_cause": T["alert_vib_gearbox_root"],
+                "actions": T["alert_vib_gearbox_actions"],
+                "code": "VIB_GEARBOX",
+            }
         )
     elif s["vibration"] >= 50:
         alerts.append(
-            {"severity": "warning", "message": T["alert_vib_bit_warning"],
-             "details": T["alert_vib_bit_details"], "code": "VIB_BIT"}
+            {
+                "severity": "warning",
+                "component": "Drill Bit & Joints",
+                "message": T["alert_vib_bit_warning"],
+                "root_cause": T["alert_vib_bit_root"],
+                "actions": T["alert_vib_bit_actions"],
+                "code": "VIB_BIT",
+            }
         )
 
+    # Pressure – Pump / hose / valve
     if len(history) >= 3:
         recent_press = [h["pressure"] for h in history[-5:]]
         variance = float(np.std(recent_press))
@@ -457,37 +724,69 @@ def analyze_sensors_and_generate_alerts():
 
     if s["pressure"] >= 260:
         alerts.append(
-            {"severity": "critical", "message": T["alert_pressure_pump_critical"],
-             "details": T["alert_pressure_pump_details"], "code": "PRESS_PUMP_HIGH"}
+            {
+                "severity": "critical",
+                "component": "Hydraulic Pump & Relief Valve",
+                "message": T["alert_pressure_pump_critical"],
+                "root_cause": T["alert_pressure_pump_root"],
+                "actions": T["alert_pressure_pump_actions"],
+                "code": "PRESS_PUMP_HIGH",
+            }
         )
     elif variance > 35:
         alerts.append(
-            {"severity": "warning", "message": T["alert_pressure_instability"],
-             "details": T["alert_pressure_instability_details"], "code": "PRESS_HOSE_INSTABLE"}
+            {
+                "severity": "warning",
+                "component": "Hydraulic Hoses & Control Valve",
+                "message": T["alert_pressure_instability"],
+                "root_cause": T["alert_pressure_instability_root"],
+                "actions": T["alert_pressure_instability_actions"],
+                "code": "PRESS_HOSE_INSTABLE",
+            }
         )
 
+    # Fuel – Tank / pipeline
     if len(history) >= 4:
         recent_fuel = [h["fuel_level"] for h in history[-4:]]
         drop = recent_fuel[0] - recent_fuel[-1]
         if drop > 15:
             alerts.append(
-                {"severity": "critical", "message": T["alert_fuel_leak"],
-                 "details": T["alert_fuel_leak_details"], "code": "FUEL_LEAK"}
+                {
+                    "severity": "critical",
+                    "component": "Fuel Tank & Lines",
+                    "message": T["alert_fuel_leak"],
+                    "root_cause": T["alert_fuel_leak_root"],
+                    "actions": T["alert_fuel_leak_actions"],
+                    "code": "FUEL_LEAK",
+                }
             )
 
     if s["fuel_level"] < 18:
         alerts.append(
-            {"severity": "warning", "message": T["alert_fuel_low"],
-             "details": T["alert_fuel_low_details"], "code": "FUEL_LOW"}
+            {
+                "severity": "warning",
+                "component": "Engine Fuel System",
+                "message": T["alert_fuel_low"],
+                "root_cause": T["alert_fuel_low_root"],
+                "actions": T["alert_fuel_low_actions"],
+                "code": "FUEL_LOW",
+            }
         )
 
+    # Depth / efficiency
     if len(history) >= 4 and s["vibration"] > 55:
         last_depths = [h["drilling_depth"] for h in history[-4:]]
         depth_gain = last_depths[-1] - last_depths[0]
         if depth_gain < 1.0:
             alerts.append(
-                {"severity": "warning", "message": T["alert_depth_slow"],
-                 "details": T["alert_depth_slow_details"], "code": "BIT_EFFICIENCY_LOW"}
+                {
+                    "severity": "warning",
+                    "component": "Drill Bit & Formation",
+                    "message": T["alert_depth_slow"],
+                    "root_cause": T["alert_depth_slow_root"],
+                    "actions": T["alert_depth_slow_actions"],
+                    "code": "BIT_EFFICIENCY_LOW",
+                }
             )
 
     return alerts
@@ -545,155 +844,193 @@ def create_line_chart(y_key, title, y_label, color):
     )
     return fig
 
-# ==================== MAIN (MOBILE LAYOUT) ====================
+# ==================== MAIN (MOBILE, CATEGORY-WISE) ====================
 def main():
     s = st.session_state.current_sensors
     alerts = analyze_sensors_and_generate_alerts()
     health = calculate_health_score(alerts)
+    cat = st.session_state.cat
 
-    # Rig info cards
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["rig_name"]}</div>'
-        f'<div class="metric-value-pro">{T["rig_value"]}</div>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["current_depth"]}</div>'
-        f'<div class="metric-value-pro">{s["drilling_depth"]:.1f}'
-        f'<span class="metric-unit-pro">{T["unit_meter"]}</span></div>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    if health >= 80:
-        status_html = T["status_normal"]
-    elif health >= 50:
-        status_html = T["status_warning"]
-    else:
-        status_html = T["status_critical"]
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["machine_status"]}</div>'
-        f'<div class="metric-value-pro">{status_html}</div>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
-
+    # Generate button – top level (all categories)
     st.button(f"🔄 {T['btn_generate']}", use_container_width=True, on_click=generate_sensor_data)
-
     st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
 
-    # Real-time sensor cards
-    st.markdown(
-        f'<div class="section-title">📊 {T["section_realtime"]}</div>',
-        unsafe_allow_html=True,
-    )
+    # -------- Overview --------
+    if cat == "Overview":
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["rig_name"]}</div>'
+            f'<div class="metric-value-pro">{T["rig_value"]}</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["current_depth"]}</div>'
+            f'<div class="metric-value-pro">{s["drilling_depth"]:.1f}'
+            f'<span class="metric-unit-pro">{T["unit_meter"]}</span></div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        if health >= 80:
+            status_html = T["status_normal"]
+        elif health >= 50:
+            status_html = T["status_warning"]
+        else:
+            status_html = T["status_critical"]
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["machine_status"]}</div>'
+            f'<div class="metric-value-pro">{status_html}</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
-    # Vibration
-    if s["vibration"] >= 70:
-        label = T["label_critical"]; col = "#f97373"
-    elif s["vibration"] >= 50:
-        label = T["label_warning"]; col = "#facc15"
-    else:
-        label = T["label_normal"]; col = "#22c55e"
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["sensor_vibration"]}</div>'
-        f'<div class="metric-value-pro">{s["vibration"]:.1f}'
-        f'<span class="metric-unit-pro">{T["unit_percent"]}</span></div>'
-        f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
+        st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="section-title">❤️ {T["section_health"]}</div>',
+            unsafe_allow_html=True,
+        )
+        if health >= 85:
+            cclass = "health-excellent"; htext = T["health_excellent"]
+        elif health >= 65:
+            cclass = "health-good"; htext = T["health_good"]
+        elif health >= 45:
+            cclass = "health-warning"; htext = T["health_fair"]
+        else:
+            cclass = "health-critical"; htext = T["health_critical"]
 
-    # Pressure
-    if s["pressure"] >= 250:
-        label = T["label_high"]; col = "#facc15"
-    else:
-        label = T["label_normal"]; col = "#22c55e"
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["sensor_pressure"]}</div>'
-        f'<div class="metric-value-pro">{s["pressure"]:.1f}'
-        f'<span class="metric-unit-pro">{T["unit_bar"]}</span></div>'
-        f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
+        st.markdown(
+            f'<div class="health-circle {cclass}">{health:.0f}</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'<div style="text-align:center; color:#e5e7eb; font-weight:600; margin-bottom:0.4rem;">{htext}</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(f"**{T['health_info_title']}**")
+        for line in T["health_info_lines"]:
+            st.markdown(f"- {line}")
+        st.markdown(f"**{T['health_current_status']}**")
+        if health >= 80 and not alerts:
+            st.success(T["all_ok"])
+        else:
+            if s["vibration"] >= 50:
+                st.warning(f"• {T['sensor_vibration']} : {s['vibration']:.1f}{T['unit_percent']}")
+            if s["pressure"] >= 250:
+                st.warning(f"• {T['sensor_pressure']} : {s['pressure']:.1f}{T['unit_bar']}")
+            if s["fuel_level"] < 22:
+                st.warning(f"• {T['sensor_fuel']} : {s['fuel_level']:.1f}{T['unit_percent']}")
 
-    # Fuel
-    if s["fuel_level"] < 18:
-        label = T["label_low"]; col = "#f97373"
-    else:
-        label = T["label_normal"]; col = "#22c55e"
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["sensor_fuel"]}</div>'
-        f'<div class="metric-value-pro">{s["fuel_level"]:.1f}'
-        f'<span class="metric-unit-pro">{T["unit_percent"]}</span></div>'
-        f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    # Depth
-    st.markdown(
-        '<div class="metric-card-pro">'
-        f'<div class="metric-label-pro">{T["sensor_depth"]}</div>'
-        f'<div class="metric-value-pro">{s["drilling_depth"]:.1f}'
-        f'<span class="metric-unit-pro">{T["unit_meter"]}</span></div>'
-        f'<span style="color:#60a5fa; font-size:0.78rem;">{T["label_progressing"]}</span>'
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
-
-    # Health
-    st.markdown(
-        f'<div class="section-title">❤️ {T["section_health"]}</div>',
-        unsafe_allow_html=True,
-    )
-    if health >= 85:
-        cclass = "health-excellent"; htext = T["health_excellent"]
-    elif health >= 65:
-        cclass = "health-good"; htext = T["health_good"]
-    elif health >= 45:
-        cclass = "health-warning"; htext = T["health_fair"]
-    else:
-        cclass = "health-critical"; htext = T["health_critical"]
-
-    st.markdown(
-        f'<div class="health-circle {cclass}">{health:.0f}</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f'<div style="text-align:center; color:#e5e7eb; font-weight:600; margin-bottom:0.4rem;">{htext}</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(f"**{T['health_info_title']}**")
-    for line in T["health_info_lines"]:
-        st.markdown(f"- {line}")
-    st.markdown(f"**{T['health_current_status']}**")
-    if health >= 80 and not alerts:
-        st.success(T["all_ok"])
-    else:
-        if s["vibration"] >= 50:
-            st.warning(f"• {T['sensor_vibration']} : {s['vibration']:.1f}{T['unit_percent']}")
+    # -------- Sensors --------
+    if cat == "Sensors":
+        st.markdown(
+            f'<div class="section-title">📊 {T["section_realtime"]}</div>',
+            unsafe_allow_html=True,
+        )
+        # Vibration
+        if s["vibration"] >= 70:
+            label = T["label_critical"]; col = "#f97373"
+        elif s["vibration"] >= 50:
+            label = T["label_warning"]; col = "#facc15"
+        else:
+            label = T["label_normal"]; col = "#22c55e"
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["sensor_vibration"]}</div>'
+            f'<div class="metric-value-pro">{s["vibration"]:.1f}'
+            f'<span class="metric-unit-pro">{T["unit_percent"]}</span></div>'
+            f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        # Pressure
         if s["pressure"] >= 250:
-            st.warning(f"• {T['sensor_pressure']} : {s['pressure']:.1f}{T['unit_bar']}")
-        if s["fuel_level"] < 22:
-            st.warning(f"• {T['sensor_fuel']} : {s['fuel_level']:.1f}{T['unit_percent']}")
+            label = T["label_high"]; col = "#facc15"
+        else:
+            label = T["label_normal"]; col = "#22c55e"
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["sensor_pressure"]}</div>'
+            f'<div class="metric-value-pro">{s["pressure"]:.1f}'
+            f'<span class="metric-unit-pro">{T["unit_bar"]}</span></div>'
+            f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        # Fuel
+        if s["fuel_level"] < 18:
+            label = T["label_low"]; col = "#f97373"
+        else:
+            label = T["label_normal"]; col = "#22c55e"
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["sensor_fuel"]}</div>'
+            f'<div class="metric-value-pro">{s["fuel_level"]:.1f}'
+            f'<span class="metric-unit-pro">{T["unit_percent"]}</span></div>'
+            f'<span style="color:{col}; font-size:0.8rem; font-weight:600;">{label}</span>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        # Depth
+        st.markdown(
+            '<div class="metric-card-pro">'
+            f'<div class="metric-label-pro">{T["sensor_depth"]}</div>'
+            f'<div class="metric-value-pro">{s["drilling_depth"]:.1f}'
+            f'<span class="metric-unit-pro">{T["unit_meter"]}</span></div>'
+            f'<span style="color:#60a5fa; font-size:0.78rem;">{T["label_progressing"]}</span>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
+    # -------- Trends --------
+    if cat == "Trends":
+        st.markdown(
+            f'<div class="section-title">📈 {T["section_trends"]}</div>',
+            unsafe_allow_html=True,
+        )
+        if len(st.session_state.sensor_history) >= 2:
+            fig_v = create_line_chart(
+                "vibration", f"{T['sensor_vibration']} Trend", f"{T['sensor_vibration']} ({T['unit_percent']})", "#f97316"
+            )
+            if fig_v:
+                st.plotly_chart(fig_v, use_container_width=True)
+
+            fig_p = create_line_chart(
+                "pressure", f"{T['sensor_pressure']} Trend", f"{T['sensor_pressure']} ({T['unit_bar']})", "#38bdf8"
+            )
+            if fig_p:
+                st.plotly_chart(fig_p, use_container_width=True)
+
+            fig_f = create_line_chart(
+                "fuel_level", f"{T['sensor_fuel']} Trend", f"{T['sensor_fuel']} ({T['unit_percent']})", "#eab308"
+            )
+            if fig_f:
+                st.plotly_chart(fig_f, use_container_width=True)
+
+            fig_d = create_line_chart(
+                "drilling_depth", f"{T['sensor_depth']} Trend", f"{T['sensor_depth']} ({T['unit_meter']})", "#22c55e"
+            )
+            if fig_d:
+                st.plotly_chart(fig_d, use_container_width=True)
+        else:
+            st.info(f"💡 {T['tip_generate']}")
+
+    # -------- History --------
+    if cat == "History":
+        st.markdown(
+            f'<div class="section-title">📋 {T["section_history"]}</div>',
+            unsafe_allow_html=True,
+        )
+        if len(st.session_state.sensor_history) > 0:
+            df = pd.DataFrame(st.session_state.sensor_history).copy()
+            df["timestamp"] = df["timestamp"].dt.strftime("%d-%m %H:%M")
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            st.info(T["no_history"])
+
+    # ===== AI Alerts (always visible below) =====
     st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
-
-    # AI Alerts
     st.markdown(
         f'<div class="section-title">🚨 {T["section_ai_alerts"]}</div>',
         unsafe_allow_html=True,
@@ -707,61 +1044,20 @@ def main():
                 f"""
                 <div class="{box_class}">
                     <div class="alert-title">{a['message']}</div>
-                    <div class="alert-detail">{a['details']}</div>
+                    <div class="alert-detail"><b>Component:</b> {a['component']}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
+            with st.expander(T["expander_title"]):
+                st.markdown(f"**{T['expander_causes']}**")
+                for rc in a["root_cause"]:
+                    st.markdown(f"- {rc}")
+                st.markdown(f"**{T['expander_actions']}**")
+                for step in a["actions"]:
+                    st.markdown(f"- {step}")
     else:
         st.success(T["no_alerts"])
-
-    st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
-
-    # Trends (one chart per row)
-    st.markdown(
-        f'<div class="section-title">📈 {T["section_trends"]}</div>',
-        unsafe_allow_html=True,
-    )
-    if len(st.session_state.sensor_history) >= 2:
-        fig_v = create_line_chart(
-            "vibration", f"{T['sensor_vibration']} Trend", f"{T['sensor_vibration']} ({T['unit_percent']})", "#f97316"
-        )
-        if fig_v:
-            st.plotly_chart(fig_v, use_container_width=True)
-
-        fig_p = create_line_chart(
-            "pressure", f"{T['sensor_pressure']} Trend", f"{T['sensor_pressure']} ({T['unit_bar']})", "#38bdf8"
-        )
-        if fig_p:
-            st.plotly_chart(fig_p, use_container_width=True)
-
-        fig_f = create_line_chart(
-            "fuel_level", f"{T['sensor_fuel']} Trend", f"{T['sensor_fuel']} ({T['unit_percent']})", "#eab308"
-        )
-        if fig_f:
-            st.plotly_chart(fig_f, use_container_width=True)
-
-        fig_d = create_line_chart(
-            "drilling_depth", f"{T['sensor_depth']} Trend", f"{T['sensor_depth']} ({T['unit_meter']})", "#22c55e"
-        )
-        if fig_d:
-            st.plotly_chart(fig_d, use_container_width=True)
-    else:
-        st.info(f"💡 {T['tip_generate']}")
-
-    st.markdown('<div class="divider-pro"></div>', unsafe_allow_html=True)
-
-    # History
-    st.markdown(
-        f'<div class="section-title">📋 {T["section_history"]}</div>',
-        unsafe_allow_html=True,
-    )
-    if len(st.session_state.sensor_history) > 0:
-        df = pd.DataFrame(st.session_state.sensor_history).copy()
-        df["timestamp"] = df["timestamp"].dt.strftime("%d-%m %H:%M")
-        st.dataframe(df, use_container_width=True, hide_index=True)
-    else:
-        st.info(T["no_history"])
 
     st.markdown("---")
     st.markdown(f"**{T['footer_line1']}**")
